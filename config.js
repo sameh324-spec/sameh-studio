@@ -11,7 +11,7 @@ window.STUDIO = {
   },
   /* ← 8) مكان الباك-إند: لما يتحط رابط Apps Script هنا، الفورم بيبعت الطلب عليه بدل الواتساب لوحده */
   endpoints: {
-    order: null   /* مثال: "https://script.google.com/macros/s/XXXXXXXX/exec" */
+    order: "https://script.google.com/macros/s/AKfycbxyRfzGrnnGPC_Att7SIGX3epP5QZuLRjNm0P-De71TWJVwNq3Vxf8mixwwWmnndKX_/exec"   /* مثال: "https://script.google.com/macros/s/XXXXXXXX/exec" */
   }
 };
 
