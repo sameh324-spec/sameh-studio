@@ -37,8 +37,12 @@
     if (!voSel) return;
     var vp = (c.voiceover || {base: 300, script: 100});
     var withScript = voSel.value === "no";
-    var total = (Number(vp.base) || 300) + (withScript ? (Number(vp.script) || 100) : 0);
-    if (voPrice) voPrice.textContent = "السعر: " + total.toLocaleString("en-US") + " ج";
+    var base = Number(vp.base) || 300;
+    if (voPrice) voPrice.textContent = withScript
+      ? ("السعر: " + base.toLocaleString("en-US") + " ج + كتابة السكريبت")
+      : ("السعر: " + base.toLocaleString("en-US") + " ج");
+    var note = document.getElementById("voNote");
+    if (note) note.style.display = withScript ? "" : "none";
     if (fScript) fScript.style.display = withScript ? "none" : "";
     if (fProduct) fProduct.style.display = withScript ? "" : "none";
   }
