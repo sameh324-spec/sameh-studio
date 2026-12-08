@@ -147,11 +147,9 @@
     if (btn) { btn.disabled = true; btn.textContent = "بيتبعت..."; }
 
     var send = function(){
-      fetch(endpoint, { method: "POST", mode: "cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
-        .then(function(r){ return r.json().catch(function(){ return {ok: r.ok}; }); })
-        .then(function(res){
-          if (!res || res.ok === false) throw new Error("rejected");
-          finish("الطلب وصل. هرد عليك على الواتساب بميعاد التسليم بعد ما أتأكد من التحويل.");
+      fetch(endpoint, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
+        .then(function(){
+          finish("الطلب وصل. هرد عليك على الواتساب بعد ما أتأكد من التحويل.");
           form.reset();
         })
         .catch(function(){ fallbackWhatsApp(); })

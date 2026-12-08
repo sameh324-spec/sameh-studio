@@ -12,7 +12,7 @@ window.STUDIO = {
   voiceover: { base: 300, script: 100 },   /* ← 8) سعر الفويس أوفر: ٥ فويس أوفر بـ300، و+100 لو إحنا اللي بنكتب السكربت */
   /* ← 9) مكان الباك-إند: لما يتحط رابط Apps Script هنا، الفورم بيبعت الطلب عليه بدل الواتساب لوحده */
   endpoints: {
-    order: "https://script.google.com/macros/s/AKfycbwt_Aqoxl9nAKMAdTl7dBvjB-gy05DYGgWg-7uw5aH_rxNddMd7L0erss8e7CmGmoIx/exec"   /* مثال: "https://script.google.com/macros/s/XXXXXXXX/exec" */
+    order: "https://script.google.com/macros/s/AKfycbxbVPVcPaEzFWJM6QfxNGfjOESBTUQgdhcgkpEcPv9ISbBZ6-dXgdxOIIcT8gKzMHqb/exec"   /* مثال: "https://script.google.com/macros/s/XXXXXXXX/exec" */
   }
 };
 
