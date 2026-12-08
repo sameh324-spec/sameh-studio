@@ -41,7 +41,7 @@ window.SERVICES = [
   {
     slug: "voiceover", title: "فويس أوفر",
     outcome: "5 فويس أوفر عربي جاهزين لإعلاناتك، ولو مش معاك سكربت بنكتبه لك.",
-    price: "PLACEHOLDER", delivery: "PLACEHOLDER",
+    price: "300 ج", delivery: "PLACEHOLDER",
     includes: [
       "5 فويس أوفر عربي",
       "ملفات صوتية جاهزة للمونتاج",
