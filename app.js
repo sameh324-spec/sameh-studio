@@ -18,16 +18,16 @@
   var vf = document.querySelector("[data-pay=vodafone]"); if (vf && c.payments) vf.textContent = payVal(c.payments.vodafone.value);
 
   /* السعر ومدة التنفيذ */
-  function showPrice(v, prefix){
-    return (!v || v === "PLACEHOLDER") ? prefix + ": لسه مش متحدد" : prefix + ": " + v;
-  }
+  function isSet(v){ return !!v && v !== "PLACEHOLDER"; }
+  function priceText(v){ return isSet(v) ? "السعر: " + v : "اطلب عرض سعر"; }
+  function deliveryText(v){ return isSet(v) ? "مدة التنفيذ: " + v : "بنحدد المدة بعد ما نشوف الشغل"; }
   document.querySelectorAll("[data-price]").forEach(function(el){
     var s = (window.SERVICES||[]).filter(function(x){ return x.slug === el.getAttribute("data-price"); })[0];
-    if (s) el.textContent = showPrice(s.price, "السعر");
+    if (s) el.textContent = priceText(s.price);
   });
   document.querySelectorAll("[data-delivery]").forEach(function(el){
     var s = (window.SERVICES||[]).filter(function(x){ return x.slug === el.getAttribute("data-delivery"); })[0];
-    if (s) el.textContent = showPrice(s.delivery, "مدة التنفيذ");
+    if (s) el.textContent = deliveryText(s.delivery);
   });
 
   /* سيرفس ووركر */

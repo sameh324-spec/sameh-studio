@@ -64,8 +64,8 @@ def page(slug, title, outcome, includes, ph, options):
     <h1>{title}</h1>
     <p class="sub">{outcome}</p>
     <div class="price-row">
-      <span class="ph" data-price="{slug}">السعر: لسه مش متحدد</span>
-      <span class="ph" data-delivery="{slug}">مدة التنفيذ: لسه مش متحدد</span>
+      <span class="ph" data-price="{slug}">اطلب عرض سعر</span>
+      <span class="ph" data-delivery="{slug}">بنحدد المدة بعد ما نشوف الشغل</span>
     </div>
   </div>
 </section>
@@ -122,7 +122,7 @@ def page(slug, title, outcome, includes, ph, options):
       <p class="hint"><a id="fallbackLink" href="#" rel="noopener"></a></p>
     </form>
     <div class="done" id="done">
-      <h3>الطلب اتجهّز</h3>
+      <h3>الطلب جاهز</h3>
       <p>لو واتساب مفتحش لوحده، اضغط اللينك اللي فوق. ابعت صورة التحويل في نفس المحادثة، والطلب بيفضل معلق لحد ما أتأكد من التحويل.</p>
     </div>
   </div>
