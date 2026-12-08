@@ -38,7 +38,7 @@
     var vp = (c.voiceover || {base: 300, script: 100});
     var withScript = voSel.value === "no";
     var total = (Number(vp.base) || 300) + (withScript ? (Number(vp.script) || 100) : 0);
-    if (voPrice) voPrice.textContent = "السعر: " + total.toLocaleString("ar-EG") + " ج";
+    if (voPrice) voPrice.textContent = "السعر: " + total.toLocaleString("en-US") + " ج";
     if (fScript) fScript.style.display = withScript ? "none" : "";
     if (fProduct) fProduct.style.display = withScript ? "" : "none";
   }
