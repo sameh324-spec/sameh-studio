@@ -30,6 +30,20 @@
     if (s) el.textContent = deliveryText(s.delivery);
   });
 
+  /* الفويس أوفر: السعر والمسار بيتغيروا حسب اختيار العميل */
+  var voSel = document.getElementById("hasscript"), voPrice = document.getElementById("voPrice");
+  var fScript = document.getElementById("f-script"), fProduct = document.getElementById("f-product");
+  function voUpdate(){
+    if (!voSel) return;
+    var vp = (c.voiceover || {base: 300, script: 100});
+    var withScript = voSel.value === "no";
+    var total = (Number(vp.base) || 300) + (withScript ? (Number(vp.script) || 100) : 0);
+    if (voPrice) voPrice.textContent = "السعر: " + total.toLocaleString("ar-EG") + " ج";
+    if (fScript) fScript.style.display = withScript ? "none" : "";
+    if (fProduct) fProduct.style.display = withScript ? "" : "none";
+  }
+  if (voSel) { voSel.addEventListener("change", voUpdate); voUpdate(); }
+
   /* سيرفس ووركر */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
@@ -75,13 +89,15 @@
     var service = val("service");
     var details = val("details").trim();
     var product = val("product").trim();
+    var script = val("script").trim();
+    var hasscript = val("hasscript");
     var link = val("link").trim();
     var pay = val("pay");
 
     var ok = true;
     ok = bad("f-name", name.length < 2) && ok;
     ok = bad("f-phone", !/^(\+?20)?0?1[0-9]{9}$/.test(phone)) && ok;
-    ok = bad("f-details", (details + product).length < 10) && ok;
+    ok = bad("f-details", (details + product + script).length < 10) && ok;
     if (!ok) { var firstBad = form.querySelector(".fld.bad input, .fld.bad textarea"); if (firstBad) firstBad.focus(); return; }
 
     var shot = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "";
@@ -97,6 +113,8 @@
       "التفاصيل:",
       details,
       product ? ("\nتفاصيل المنتج:\n" + product) : "",
+      script ? ("\nالسكربت:\n" + script) : "",
+      (hasscript === "no") ? "السكربت: مش معايا، مطلوب كتابته (+١٠٠ ج)" : "",
       link ? ("\nاللينك: " + link) : "",
       "",
       shot ? ("صورة التحويل: " + shot + " (هبعتها هنا في الشات)") : "صورة التحويل: هبعتها هنا في الشات",
@@ -121,7 +139,7 @@
 
     /* المسار اللي بيشتغل لما الباك-إند يتربط: بيروح للشيت مباشرة، والواتساب بديل لو فشل */
     var payload = {
-      name: name, phone: phone, service: service, details: details, product: product, link: link, pay: pay,
+      name: name, phone: phone, service: service, details: details, product: product, script: script, hasscript: hasscript, link: link, pay: pay,
       page: location.pathname, at: new Date().toISOString(), screenshot: null, ref: null
     };
     var btn = form.querySelector("button[type=submit]");

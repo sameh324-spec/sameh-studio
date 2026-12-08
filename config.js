@@ -9,7 +9,8 @@ window.STUDIO = {
     vodafone: { label: "فودافون كاش", value: "01142806755" },  /* ← 6) رقم المحفظة */
     gateway: null   /* ← 7) مكان بوابة الدفع بعدين (Paymob / Fawry) — سيبها null دلوقتي */
   },
-  /* ← 8) مكان الباك-إند: لما يتحط رابط Apps Script هنا، الفورم بيبعت الطلب عليه بدل الواتساب لوحده */
+  voiceover: { base: 300, script: 100 },   /* ← 8) سعر الفويس أوفر: ٥ فويس أوفر بـ300، و+100 لو إحنا اللي بنكتب السكربت */
+  /* ← 9) مكان الباك-إند: لما يتحط رابط Apps Script هنا، الفورم بيبعت الطلب عليه بدل الواتساب لوحده */
   endpoints: {
     order: "https://script.google.com/macros/s/AKfycbwt_Aqoxl9nAKMAdTl7dBvjB-gy05DYGgWg-7uw5aH_rxNddMd7L0erss8e7CmGmoIx/exec"   /* مثال: "https://script.google.com/macros/s/XXXXXXXX/exec" */
   }
@@ -28,13 +29,23 @@ window.SERVICES = [
     ]
   },
   {
-    slug: "package", title: "صور منتجات بالـAI + فويس أوفر",
-    outcome: "باقة واحدة: ٥ صور منتجات بالذكاء الاصطناعي وفويس أوفر عربي للإعلان، جاهزين للنشر.",
+    slug: "package", title: "باقة ٥ صور منتجات + فويس أوفر",
+    outcome: "٥ صور منتجات جاهزة للنشر، ومعاها فويس أوفر عربي للإعلان، بجولتين تعديل.",
     price: "٤٠٠ ج", delivery: "PLACEHOLDER",
     includes: [
-      "٥ صور منتجات بالذكاء الاصطناعي",
-      "فويس أوفر عربي لحد ٣٠ ثانية",
+      "٥ صور منتجات جاهزة للنشر",
+      "فويس أوفر عربي للإعلان",
       "جولتين تعديل على الشغل"
+    ]
+  },
+  {
+    slug: "voiceover", title: "فويس أوفر",
+    outcome: "٥ فويس أوفر عربي جاهزين لإعلاناتك، ولو مش معاك سكربت بنكتبه لك.",
+    price: "PLACEHOLDER", delivery: "PLACEHOLDER",
+    includes: [
+      "٥ فويس أوفر عربي",
+      "ملفات صوتية جاهزة للمونتاج",
+      "كتابة السكربت لو مش معاك، بـ+١٠٠ ج"
     ]
   }
 ];
