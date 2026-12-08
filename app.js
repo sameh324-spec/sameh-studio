@@ -56,6 +56,10 @@
   if (fileInput && fileName) fileInput.addEventListener("change", function(){
     fileName.textContent = fileInput.files && fileInput.files[0] ? "تم اختيار: " + fileInput.files[0].name : "";
   });
+  var refEl = document.getElementById("ref"), refName = document.getElementById("refName");
+  if (refEl && refName) refEl.addEventListener("change", function(){
+    refName.textContent = refEl.files && refEl.files[0] ? "تم اختيار: " + refEl.files[0].name : "";
+  });
 
   function bad(id, on){
     var f = document.getElementById(id);
@@ -70,16 +74,19 @@
     var phone = val("phone").replace(/[^\d+]/g, "");
     var service = val("service");
     var details = val("details").trim();
+    var product = val("product").trim();
     var link = val("link").trim();
     var pay = val("pay");
 
     var ok = true;
     ok = bad("f-name", name.length < 2) && ok;
     ok = bad("f-phone", !/^(\+?20)?0?1[0-9]{9}$/.test(phone)) && ok;
-    ok = bad("f-details", details.length < 10) && ok;
+    ok = bad("f-details", (details + product).length < 10) && ok;
     if (!ok) { var firstBad = form.querySelector(".fld.bad input, .fld.bad textarea"); if (firstBad) firstBad.focus(); return; }
 
     var shot = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "";
+    var refInput = document.getElementById("ref");
+    var refShot = refInput && refInput.files && refInput.files[0] ? refInput.files[0].name : "";
     var msg = [
       "طلب جديد من موقع Souqly",
       "الخدمة: " + service,
@@ -89,9 +96,11 @@
       "",
       "التفاصيل:",
       details,
+      product ? ("\nتفاصيل المنتج:\n" + product) : "",
       link ? ("\nاللينك: " + link) : "",
       "",
       shot ? ("صورة التحويل: " + shot + " (هبعتها هنا في الشات)") : "صورة التحويل: هبعتها هنا في الشات",
+      refShot ? ("الصورة المرجعية: " + refShot) : "",
       "الطلب معلق لحد ما يتم تأكيد التحويل."
     ].filter(function(l){ return l !== ""; }).join("\n");
 
@@ -112,8 +121,8 @@
 
     /* المسار اللي بيشتغل لما الباك-إند يتربط: بيروح للشيت مباشرة، والواتساب بديل لو فشل */
     var payload = {
-      name: name, phone: phone, service: service, details: details, link: link, pay: pay,
-      page: location.pathname, at: new Date().toISOString(), screenshot: null
+      name: name, phone: phone, service: service, details: details, product: product, link: link, pay: pay,
+      page: location.pathname, at: new Date().toISOString(), screenshot: null, ref: null
     };
     var btn = form.querySelector("button[type=submit]");
     var btnLabel = btn ? btn.textContent : "";
@@ -131,11 +140,16 @@
         .then(function(){ if (btn) { btn.disabled = false; btn.textContent = btnLabel; } });
     };
 
-    if (fileInput && fileInput.files && fileInput.files[0]) {
+    function readImg(input, key, done){
+      if (!input || !input.files || !input.files[0]) { done(); return; }
       var reader = new FileReader();
-      reader.onload = function(){ payload.screenshot = { name: fileInput.files[0].name, type: fileInput.files[0].type, data: String(reader.result).split(",")[1] || "" }; send(); };
-      reader.onerror = function(){ send(); };
-      reader.readAsDataURL(fileInput.files[0]);
-    } else { send(); }
+      reader.onload = function(){
+        payload[key] = { name: input.files[0].name, type: input.files[0].type, data: String(reader.result).split(",")[1] || "" };
+        done();
+      };
+      reader.onerror = function(){ done(); };
+      reader.readAsDataURL(input.files[0]);
+    }
+    readImg(fileInput, "screenshot", function(){ readImg(refInput, "ref", send); });
   });
 })();
