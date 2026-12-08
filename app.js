@@ -95,9 +95,47 @@
       "الطلب معلق لحد ما يتم تأكيد التحويل."
     ].filter(function(l){ return l !== ""; }).join("\n");
 
-    var win = window.open(waLink(msg), "_blank");
     var done = document.getElementById("done");
-    if (done) { done.classList.add("show"); done.scrollIntoView({behavior:"smooth", block:"center"}); }
-    if (!win) { var a = document.getElementById("fallbackLink"); if (a) { a.href = waLink(msg); a.textContent = "اضغط هنا لو الواتساب مفتحش"; } }
+    var doneP = done ? done.querySelector("p") : null;
+    function finish(text){
+      if (doneP && text) doneP.textContent = text;
+      if (done) { done.classList.add("show"); done.scrollIntoView({behavior:"smooth", block:"center"}); }
+    }
+    function fallbackWhatsApp(){
+      var win = window.open(waLink(msg), "_blank");
+      if (!win) { var a = document.getElementById("fallbackLink"); if (a) { a.href = waLink(msg); a.textContent = "اضغط هنا لو الواتساب مفتحش"; } }
+      finish("لو واتساب مفتحش لوحده، اضغط اللينك اللي فوق. ابعت صورة التحويل في نفس المحادثة، والطلب بيفضل معلق لحد ما أتأكد من التحويل.");
+    }
+
+    var endpoint = (c.endpoints && c.endpoints.order) || "";
+    if (!endpoint) { fallbackWhatsApp(); return; }
+
+    /* المسار اللي بيشتغل لما الباك-إند يتربط: بيروح للشيت مباشرة، والواتساب بديل لو فشل */
+    var payload = {
+      name: name, phone: phone, service: service, details: details, link: link, pay: pay,
+      page: location.pathname, at: new Date().toISOString(), screenshot: null
+    };
+    var btn = form.querySelector("button[type=submit]");
+    var btnLabel = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "بيتبعت..."; }
+
+    var send = function(){
+      fetch(endpoint, { method: "POST", mode: "cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
+        .then(function(r){ return r.json().catch(function(){ return {ok: r.ok}; }); })
+        .then(function(res){
+          if (!res || res.ok === false) throw new Error("rejected");
+          finish("الطلب وصل. هرد عليك على الواتساب بميعاد التسليم بعد ما أتأكد من التحويل.");
+          form.reset();
+        })
+        .catch(function(){ fallbackWhatsApp(); })
+        .then(function(){ if (btn) { btn.disabled = false; btn.textContent = btnLabel; } });
+    };
+
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+      var reader = new FileReader();
+      reader.onload = function(){ payload.screenshot = { name: fileInput.files[0].name, type: fileInput.files[0].type, data: String(reader.result).split(",")[1] || "" }; send(); };
+      reader.onerror = function(){ send(); };
+      reader.readAsDataURL(fileInput.files[0]);
+    } else { send(); }
   });
 })();

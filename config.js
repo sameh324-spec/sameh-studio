@@ -8,6 +8,10 @@ window.STUDIO = {
   payments: {
     vodafone: { label: "فودافون كاش", value: "01142806755" },  /* ← 6) رقم المحفظة */
     gateway: null   /* ← 7) مكان بوابة الدفع بعدين (Paymob / Fawry) — سيبها null دلوقتي */
+  },
+  /* ← 8) مكان الباك-إند: لما يتحط رابط Apps Script هنا، الفورم بيبعت الطلب عليه بدل الواتساب لوحده */
+  endpoints: {
+    order: null   /* مثال: "https://script.google.com/macros/s/XXXXXXXX/exec" */
   }
 };
 
