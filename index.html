@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خدمات إعلانات لتجار الأونلاين</title>
+<meta name="description" content="استشارات، تحليل أرقام إعلانات، صور منتجات بالذكاء الاصطناعي، وفويس أوفر — لتجار الأونلاين في مصر.">
+<meta name="theme-color" content="#08080A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="إعلانات">
+<meta name="mobile-web-app-capable" content="yes">
+
+<script>
+/* ═════════ الإعدادات — التعديل من هنا وبس ═════════ */
+window.STUDIO = {
+  name: "اسم الاستوديو",                                                  /* ← 1) اسم الاستوديو */
+  whatsapp: "201000000000",                                              /* ← 2) رقم واتساب بكود الدولة، من غير + ولا مسافات */
+  waText: "السلام عليكم، جاي من الموقع وبخصوص إعلاناتي"                    /* ← 3) أول رسالة بتتكتب لوحدها */
+};
+/* ═════════════════════════════════════════════════ */
+</script>
+
+<style>
+:root{
+  --bg:#08080A; --surface:#111114; --surface2:#16161B; --line:#22222A;
+  --text:#F4F4F7; --muted:#9C9CA8; --accent:#FF6B3D; --wa:#25D366; --wa-ink:#06210F;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+section{padding:34px 0}
+h1,h2,h3{margin:0;line-height:1.4;letter-spacing:-.2px}
+h1{font-size:clamp(25px,7.2vw,40px);font-weight:800}
+h2{font-size:clamp(21px,5.4vw,27px);font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+
+/* ── الهيدر ── */
+.top{
+  position:sticky;top:0;z-index:20;background:rgba(8,8,10,.82);
+  backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px}
+.brand .dot{
+  width:26px;height:26px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(145deg,#FF8A5C,#FF5A2B);box-shadow:0 4px 14px rgba(255,107,61,.35)
+}
+.top .mini{
+  font-size:13px;font-weight:700;color:var(--wa);border:1px solid rgba(37,211,102,.35);
+  padding:7px 12px;border-radius:11px;text-decoration:none;background:rgba(37,211,102,.08)
+}
+
+/* ── الهيرو ── */
+.hero{
+  padding:38px 0 30px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(760px 340px at 88% -10%,rgba(255,107,61,.20),transparent 62%),
+    radial-gradient(620px 300px at 6% 8%,rgba(37,211,102,.10),transparent 60%);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--accent);
+  background:rgba(255,107,61,.10);border:1px solid rgba(255,107,61,.25);
+  padding:6px 11px;border-radius:999px;margin-bottom:16px
+}
+.hero p.sub{margin-top:14px;font-size:16.5px;color:#D6D6DE;max-width:38ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;
+  border:1px solid transparent;transition:transform .12s ease
+}
+.btn:active{transform:scale(.985)}
+.btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 10px 26px rgba(37,211,102,.22)}
+.btn-ghost{background:var(--surface);color:var(--text);border-color:var(--line)}
+.microcopy{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.chip{font-size:12.5px;color:#C9C9D3;background:var(--surface);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+
+/* ── الخدمات ── */
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.head p{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;gap:11px}
+.card{
+  background:linear-gradient(180deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:var(--r);padding:17px 16px
+}
+.card .ico{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:11px;
+  background:rgba(255,107,61,.10);border:1px solid rgba(255,107,61,.20);color:var(--accent)
+}
+.card h3{margin-bottom:5px}
+.card p{font-size:14.5px;color:#B9B9C4}
+
+/* ── الخطوات ── */
+.steps{display:grid;gap:11px}
+.step{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px 15px}
+.num{
+  flex:0 0 auto;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;
+  font-weight:800;font-size:14px;color:var(--bg);background:var(--accent)
+}
+.step p{font-size:14.5px;color:#C7C7D1}
+
+/* ── النماذج ── */
+.strip{display:flex;gap:11px;overflow-x:auto;padding:2px 18px 12px;margin:0 -18px;scroll-snap-type:x mandatory}
+.strip::-webkit-scrollbar{height:0}
+.sample{
+  scroll-snap-align:start;flex:0 0 76%;max-width:290px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);padding:14px
+}
+.sample .visual{height:92px;border-radius:12px;background:#0D0D11;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:11px;overflow:hidden}
+.sample b{display:block;font-size:14.5px;margin-bottom:3px}
+.sample span{font-size:13px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:9px;height:56px}
+.bars i{display:block;width:15px;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#FF8A5C,#C64A22)}
+.bars i:nth-child(1){height:24px;opacity:.55}
+.bars i:nth-child(2){height:40px;opacity:.75}
+.bars i:nth-child(3){height:56px}
+.wave{display:flex;align-items:center;gap:3px;height:56px}
+.wave i{display:block;width:3px;border-radius:3px;background:var(--accent);opacity:.85}
+.pa{display:flex;gap:8px;align-items:center}
+.pa .box{width:52px;height:52px;border-radius:10px;border:1px solid var(--line)}
+.pa .before{background:#1A1A20}
+.pa .after{background:linear-gradient(145deg,#FF8A5C,#7A2E14);box-shadow:0 6px 18px rgba(255,107,61,.25)}
+.pa .arrow{color:var(--muted);font-size:15px}
+.checks{display:grid;gap:7px;padding:0 6px;width:100%}
+.checks div{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#C9C9D3}
+.checks b{width:13px;height:13px;border-radius:4px;background:rgba(37,211,102,.18);border:1px solid rgba(37,211,102,.45);display:inline-block;position:relative;flex:0 0 auto}
+.checks b::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:3px;border-right:1.5px solid var(--wa);border-bottom:1.5px solid var(--wa);transform:rotate(45deg) translate(-.5px,-1px)}
+
+/* ── عني ── */
+.about{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 18px}
+.about p+p{margin-top:11px}
+.about p{font-size:15px;color:#C7C7D1}
+
+/* ── التواصل ── */
+.contact{
+  border-radius:22px;padding:24px 18px;text-align:center;
+  background:radial-gradient(420px 200px at 50% 0%,rgba(37,211,102,.14),transparent 70%),var(--surface);
+  border:1px solid var(--line)
+}
+.contact p{font-size:15px;color:#C7C7D1;margin-top:9px}
+.contact .btn{margin-top:18px;width:100%}
+.contact .num{display:block;margin-top:12px;font-size:14px;color:var(--muted);letter-spacing:.4px;direction:ltr}
+.contact .note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:22px 0 28px;margin-top:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+
+/* ── شريط الواتساب الثابت ── */
+.dock{
+  position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(8,8,10,.55),rgba(8,8,10,.96));
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none
+}
+.dock .btn{width:100%}
+.install{
+  display:none;position:fixed;inset-inline:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:31;
+  background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;
+  align-items:center;gap:10px;justify-content:space-between;box-shadow:0 12px 30px rgba(0,0,0,.5)
+}
+.install.show{display:flex}
+.install span{font-size:13px;color:#D6D6DE}
+.install button{
+  background:var(--accent);color:#1A0A04;border:0;border-radius:10px;padding:8px 13px;
+  font-family:inherit;font-weight:800;font-size:13px;cursor:pointer
+}
+.install .x{background:transparent;color:var(--muted);padding:4px 6px;font-size:15px}
+
+@media (max-width:699px){ .dock{display:block} }
+@media (min-width:700px){
+  .grid{grid-template-columns:1fr 1fr}
+  .sample{flex:0 0 42%}
+  .contact .btn{width:auto}
+  body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span data-studio-name>اسم الاستوديو</span></div>
+    <a class="mini" data-wa href="#" rel="noopener">واتساب</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">لتجار الأونلاين في مصر</span>
+    <h1>إعلانك يبان أحسن ويبيع أكتر، من غير ما تزوّد الميزانية.</h1>
+    <p class="sub">بساعدك تظبط الإعلان من أوله لآخره: الصورة، الصوت، والأرقام اللي وراه. ولو المشكلة في المتجر نفسه، بنقولها قبل ما تصرف جنيه على إعلانات.</p>
+    <div class="cta-row">
+      <a class="btn btn-wa" data-wa href="#" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.5.7-2.2 1-2.5.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        كلمني على واتساب
+      </a>
+      <a class="btn btn-ghost" href="#services">شوف الخدمات</a>
+    </div>
+    <p class="microcopy">ابعت لينك الإعلان أو صفحة المنتج، وأنا أقولك رأيي بصراحة.</p>
+    <div class="chips" aria-label="الخدمات باختصار">
+      <span class="chip">إعلانات</span>
+      <span class="chip">صور منتجات</span>
+      <span class="chip">فويس أوفر</span>
+      <span class="chip">أرقام وتقارير</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head"><h2>الخدمات</h2><p>أربعة حاجات، كل واحدة بتحل مشكلة</p></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.8-5.2A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></div>
+        <h3>استشارات في تجارة الإلكترونية</h3>
+        <p>تعرف تبدأ منين، وإيه اللي بيضيّع فلوسك في المتجر قبل ما تصرف على إعلانات.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>تحليل أرقام الإعلانات</h3>
+        <p>تشوف أي إعلان بيجيب طلبات وأي واحد بيحرق الميزانية، بالأرقام مش بالإحساس.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L7 21"/></svg></div>
+        <h3>ديزاين صور المنتجات بالذكاء الاصطناعي</h3>
+        <p>صور منتج تليق بالبراند، بدل صور الموبايل اللي بتخلي العميل يعدّي على الإعلان.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
+        <h3>فويس أوفر بالذكاء الاصطناعي</h3>
+        <p>صوت عربي واضح لإعلانك، من غير استوديو ولا ميكروفون ولا مصاريف تسجيل.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>بيتم إزاي</h2><p>تلات خطوات، على واتساب</p></div>
+    <div class="steps">
+      <div class="step"><span class="num">١</span><p>تبعتلي لينك الإعلان أو صفحة المنتج، وصورة من نتايج الحساب لو موجودة.</p></div>
+      <div class="step"><span class="num">٢</span><p>نبص على الشغل سوا، وأقولك بصراحة إيه اللي محتاج يتغير — ولو الخدمة مش هتفيدك، هقولك كده.</p></div>
+      <div class="step"><span class="num">٣</span><p>تاخد الشغل جاهز للاستخدام، أو تاخد الخطوات وتنفّذها بنفسك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>أمثلة على اللي بتوصله</h2></div>
+  </div>
+  <div class="strip" role="list">
+    <div class="sample" role="listitem">
+      <div class="visual"><div class="bars" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <b>تقرير أرقام</b>
+      <span>التكلفة، الطلبات، وأي إعلان محتاج يوقف — في صفحة واحدة.</span>
+    </div>
+    <div class="sample" role="listitem">
+      <div class="visual"><div class="pa" aria-hidden="true"><div class="box before"></div><span class="arrow">←</span><div class="box after"></div></div></div>
+      <b>صورة منتج</b>
+      <span>خلفية وإضاءة وشكل احترافي، جاهزة للنشر على الإعلان.</span>
+    </div>
+    <div class="sample" role="listitem">
+      <div class="visual"><div class="wave" aria-hidden="true"><i style="height:14px"></i><i style="height:30px"></i><i style="height:46px"></i><i style="height:24px"></i><i style="height:52px"></i><i style="height:34px"></i><i style="height:18px"></i><i style="height:40px"></i><i style="height:26px"></i><i style="height:12px"></i><i style="height:32px"></i><i style="height:20px"></i></div></div>
+      <b>فويس أوفر</b>
+      <span>صوت عربي جاهز للمونتاج، بمدة تناسب الإعلان.</span>
+    </div>
+    <div class="sample" role="listitem">
+      <div class="visual"><div class="checks" aria-hidden="true"><div><b></b>صفحة المنتج</div><div><b></b>سعر الشحن</div><div><b></b>صورة الإعلان</div></div></div>
+      <b>نقاط استشارة</b>
+      <span>قايمة حاجات محددة تتنفذ على المتجر، مرتّبة بالأولوية.</span>
+    </div>
+  </div>
+  <div class="wrap"><p class="small muted">دي أمثلة على شكل الشغل اللي بيوصلك، مش شغل عملاء.</p></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>أنا مين</h2></div>
+    <div class="about">
+      <p>أنا سامح. معظم شغلي في التسويق بالعمولة، وبمسك ميديا باينج لتجار أونلاين من وقت للتاني. مش هقولك إني صاحب خبرة عشر سنين — بقولك إني بشوف حسابات وإعلانات كل يوم، وعارف الفرق بين إعلان بيجيب طلبات وإعلان بياخد لايكات وبس.</p>
+      <p>وبعمل فويس أوفر وديزاين صور بالـAI، وده اللي بيخلّي الإعلان كامل من غير ما تحتاج فريق كامل.</p>
+      <p class="muted small">مفيش وعود. بنتكلم الأول، ولو مش هقدر أفيدك هقولك على طول.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>كلمني على واتساب</h2>
+      <p>ابعت لينك المتجر أو الإعلان، وقوللي المشكلة في إيه. مش محتاج تجهّز حاجة.</p>
+      <a class="btn btn-wa" data-wa href="#" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.5.7-2.2 1-2.5.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        افتح واتساب
+      </a>
+      <span class="num" data-wa-num></span>
+      <p class="note">الأسعار بتتحدد على حسب الشغل، وبتتفق عليها في الرسايل قبل أي حاجة.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> <span data-studio-name>اسم الاستوديو</span></span>
+    <span>الموقع بيفتح من غير نت بعد أول زيارة</span>
+  </div>
+</footer>
+
+<div class="install" id="installBox">
+  <span>ثبّت الموقع على شاشة الموبايل؟</span>
+  <div style="display:flex;gap:4px;align-items:center">
+    <button id="installBtn" type="button">ثبّت</button>
+    <button class="x" id="installX" type="button" aria-label="إغلاق">×</button>
+  </div>
+</div>
+
+<div class="dock">
+  <a class="btn btn-wa" data-wa href="#" rel="noopener">كلمني على واتساب</a>
+</div>
+
+<script>
+(function(){
+  var c = window.STUDIO || {};
+  var num = String(c.whatsapp || "").replace(/[^\d]/g, "");
+  var link = "https://wa.me/" + num + (c.waText ? "?text=" + encodeURIComponent(c.waText) : "");
+  document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = link; });
+  document.querySelectorAll("[data-studio-name]").forEach(function(el){ if (c.name) el.textContent = c.name; });
+  var numEl = document.querySelector("[data-wa-num]");
+  if (numEl) numEl.textContent = num ? "+" + num : "";
+  if (c.name) document.title = c.name + " — خدمات إعلانات للمتاجر";
+  var yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  // تسجيل السيرفس ووركر (أوفلاين + تثبيت)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+
+  // زرار التثبيت
+  var box = document.getElementById("installBox"), btn = document.getElementById("installBtn"), x = document.getElementById("installX");
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); deferred = e;
+    if (box) box.classList.add("show");
+  });
+  if (btn) btn.addEventListener("click", function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; if (box) box.classList.remove("show"); });
+  });
+  if (x) x.addEventListener("click", function(){ if (box) box.classList.remove("show"); });
+  window.addEventListener("appinstalled", function(){ if (box) box.classList.remove("show"); });
+})();
+</script>
+</body>
+</html>
