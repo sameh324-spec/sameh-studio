@@ -21,187 +21,9 @@
 <meta name="apple-mobile-web-app-title" content="Souqly">
 <meta name="mobile-web-app-capable" content="yes">
 
-<script>
-/* ═════════ الإعدادات — التعديل من هنا وبس ═════════ */
-window.STUDIO = {
-  name: "Souqly",                        /* ← 1) اسم الاستوديو (اللاتيني) */
-  nameAr: "سوقها",                       /* ← 2) الاسم العربي */
-  tagline: "استشارات وتحليل وتسويق للتجار", /* ← 3) الوصف اللي تحت الاسم */
-  whatsapp: "201000000000",              /* ← 4) رقم واتساب بكود الدولة، من غير + ولا مسافات */
-  waText: "السلام عليكم، جاي من الموقع وبخصوص إعلاناتي" /* ← 5) أول رسالة بتتكتب لوحدها */
-};
-/* ═════════════════════════════════════════════════ */
-</script>
+<script src="config.js"></script>
 
-<style>
-:root{
-  --bg:#08080A; --surface:#111114; --surface2:#16161B; --line:#22222A;
-  --text:#F4F4F7; --muted:#9C9CA8; --accent:#FF6B3D; --wa:#25D366; --wa-ink:#06210F;
-  --r:18px;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
-  padding-bottom:calc(84px + env(safe-area-inset-bottom));
-  -webkit-font-smoothing:antialiased;
-}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:780px;margin:0 auto;padding:0 18px}
-section{padding:34px 0}
-h1,h2,h3{margin:0;line-height:1.4;letter-spacing:-.2px}
-h1{font-size:clamp(25px,7.2vw,40px);font-weight:800}
-h2{font-size:clamp(21px,5.4vw,27px);font-weight:800}
-h3{font-size:17px;font-weight:700}
-p{margin:0}
-.muted{color:var(--muted)}
-.small{font-size:13.5px}
-
-/* ── الهيدر ── */
-.top{
-  position:sticky;top:0;z-index:20;background:rgba(8,8,10,.82);
-  backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line);
-}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px}
-.brand .logo{height:26px;width:auto;display:block}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.brand .dot{
-  width:26px;height:26px;border-radius:9px;flex:0 0 auto;
-  background:linear-gradient(145deg,#FF8A5C,#FF5A2B);box-shadow:0 4px 14px rgba(255,107,61,.35)
-}
-.top .mini{
-  font-size:13px;font-weight:700;color:var(--wa);border:1px solid rgba(37,211,102,.35);
-  padding:7px 12px;border-radius:11px;text-decoration:none;background:rgba(37,211,102,.08)
-}
-
-/* ── الهيرو ── */
-.hero{
-  padding:38px 0 30px;position:relative;overflow:hidden;
-  background:
-    radial-gradient(760px 340px at 88% -10%,rgba(255,107,61,.20),transparent 62%),
-    radial-gradient(620px 300px at 6% 8%,rgba(37,211,102,.10),transparent 60%);
-}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--accent);
-  background:rgba(255,107,61,.10);border:1px solid rgba(255,107,61,.25);
-  padding:6px 11px;border-radius:999px;margin-bottom:16px
-}
-.hero p.sub{margin-top:14px;font-size:16.5px;color:#D6D6DE;max-width:38ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:15px 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;
-  border:1px solid transparent;transition:transform .12s ease
-}
-.btn:active{transform:scale(.985)}
-.btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 10px 26px rgba(37,211,102,.22)}
-.btn-ghost{background:var(--surface);color:var(--text);border-color:var(--line)}
-.microcopy{margin-top:12px;font-size:13.5px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
-.chip{font-size:12.5px;color:#C9C9D3;background:var(--surface);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
-
-/* ── الخدمات ── */
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
-.head p{font-size:13.5px;color:var(--muted)}
-.grid{display:grid;gap:11px}
-.card{
-  background:linear-gradient(180deg,var(--surface2),var(--surface));
-  border:1px solid var(--line);border-radius:var(--r);padding:17px 16px
-}
-.card .ico{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:11px;
-  background:rgba(255,107,61,.10);border:1px solid rgba(255,107,61,.20);color:var(--accent)
-}
-.card h3{margin-bottom:5px}
-.card p{font-size:14.5px;color:#B9B9C4}
-
-/* ── الخطوات ── */
-.steps{display:grid;gap:11px}
-.step{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px 15px}
-.num{
-  flex:0 0 auto;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;
-  font-weight:800;font-size:14px;color:var(--bg);background:var(--accent)
-}
-.step p{font-size:14.5px;color:#C7C7D1}
-
-/* ── النماذج ── */
-.strip{display:flex;gap:11px;overflow-x:auto;padding:2px 18px 12px;margin:0 -18px;scroll-snap-type:x mandatory}
-.strip::-webkit-scrollbar{height:0}
-.sample{
-  scroll-snap-align:start;flex:0 0 76%;max-width:290px;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--r);padding:14px
-}
-.sample .visual{height:92px;border-radius:12px;background:#0D0D11;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:11px;overflow:hidden}
-.sample b{display:block;font-size:14.5px;margin-bottom:3px}
-.sample span{font-size:13px;color:var(--muted)}
-.bars{display:flex;align-items:flex-end;gap:9px;height:56px}
-.bars i{display:block;width:15px;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#FF8A5C,#C64A22)}
-.bars i:nth-child(1){height:24px;opacity:.55}
-.bars i:nth-child(2){height:40px;opacity:.75}
-.bars i:nth-child(3){height:56px}
-.wave{display:flex;align-items:center;gap:3px;height:56px}
-.wave i{display:block;width:3px;border-radius:3px;background:var(--accent);opacity:.85}
-.pa{display:flex;gap:8px;align-items:center}
-.pa .box{width:52px;height:52px;border-radius:10px;border:1px solid var(--line)}
-.pa .before{background:#1A1A20}
-.pa .after{background:linear-gradient(145deg,#FF8A5C,#7A2E14);box-shadow:0 6px 18px rgba(255,107,61,.25)}
-.pa .arrow{color:var(--muted);font-size:15px}
-.checks{display:grid;gap:7px;padding:0 6px;width:100%}
-.checks div{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#C9C9D3}
-.checks b{width:13px;height:13px;border-radius:4px;background:rgba(37,211,102,.18);border:1px solid rgba(37,211,102,.45);display:inline-block;position:relative;flex:0 0 auto}
-.checks b::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:3px;border-right:1.5px solid var(--wa);border-bottom:1.5px solid var(--wa);transform:rotate(45deg) translate(-.5px,-1px)}
-
-/* ── عني ── */
-.about{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 18px}
-.about p+p{margin-top:11px}
-.about p{font-size:15px;color:#C7C7D1}
-
-/* ── التواصل ── */
-.contact{
-  border-radius:22px;padding:24px 18px;text-align:center;
-  background:radial-gradient(420px 200px at 50% 0%,rgba(37,211,102,.14),transparent 70%),var(--surface);
-  border:1px solid var(--line)
-}
-.contact p{font-size:15px;color:#C7C7D1;margin-top:9px}
-.contact .btn{margin-top:18px;width:100%}
-.contact .num{display:block;margin-top:12px;font-size:14px;color:var(--muted);letter-spacing:.4px;direction:ltr}
-.contact .note{margin-top:14px;font-size:13px;color:var(--muted)}
-
-footer{border-top:1px solid var(--line);padding:22px 0 28px;margin-top:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:12.5px;color:var(--muted)}
-
-/* ── شريط الواتساب الثابت ── */
-.dock{
-  position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(8,8,10,.55),rgba(8,8,10,.96));
-  backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none
-}
-.dock .btn{width:100%}
-.install{
-  display:none;position:fixed;inset-inline:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:31;
-  background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;
-  align-items:center;gap:10px;justify-content:space-between;box-shadow:0 12px 30px rgba(0,0,0,.5)
-}
-.install.show{display:flex}
-.install span{font-size:13px;color:#D6D6DE}
-.install button{
-  background:var(--accent);color:#1A0A04;border:0;border-radius:10px;padding:8px 13px;
-  font-family:inherit;font-weight:800;font-size:13px;cursor:pointer
-}
-.install .x{background:transparent;color:var(--muted);padding:4px 6px;font-size:15px}
-
-@media (max-width:699px){ .dock{display:block} }
-@media (min-width:700px){
-  .grid{grid-template-columns:1fr 1fr}
-  .sample{flex:0 0 42%}
-  .contact .btn{width:auto}
-  body{padding-bottom:0}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -242,29 +64,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;f
     <div class="head"><h2>الخدمات</h2><p>أربعة حاجات، كل واحدة بتحل مشكلة</p></div>
     <div class="grid">
 
-      <article class="card">
+      <a class="card" href="consulting.html">
         <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.8-5.2A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></div>
         <h3>استشارات في تجارة الإلكترونية</h3>
         <p>تعرف تبدأ منين، وإيه اللي بيضيّع فلوسك في المتجر قبل ما تصرف على إعلانات.</p>
-      </article>
+      <span class="more">التفاصيل والطلب ←</span></a>
 
-      <article class="card">
+      <a class="card" href="ads-analysis.html">
         <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
         <h3>تحليل أرقام الإعلانات</h3>
         <p>تشوف أي إعلان بيجيب طلبات وأي واحد بيحرق الميزانية، بالأرقام مش بالإحساس.</p>
-      </article>
+      <span class="more">التفاصيل والطلب ←</span></a>
 
-      <article class="card">
+      <a class="card" href="product-images.html">
         <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L7 21"/></svg></div>
         <h3>ديزاين صور المنتجات بالذكاء الاصطناعي</h3>
         <p>صور منتج تليق بالبراند، بدل صور الموبايل اللي بتخلي العميل يعدّي على الإعلان.</p>
-      </article>
+      <span class="more">التفاصيل والطلب ←</span></a>
 
-      <article class="card">
+      <a class="card" href="voiceover.html">
         <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
         <h3>فويس أوفر بالذكاء الاصطناعي</h3>
         <p>صوت عربي واضح لإعلانك، من غير استوديو ولا ميكروفون ولا مصاريف تسجيل.</p>
-      </article>
+      <span class="more">التفاصيل والطلب ←</span></a>
 
     </div>
   </div>
@@ -358,43 +180,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;f
   <a class="btn btn-wa" data-wa href="#" rel="noopener">كلمني على واتساب</a>
 </div>
 
-<script>
-(function(){
-  var c = window.STUDIO || {};
-  var num = String(c.whatsapp || "").replace(/[^\d]/g, "");
-  var link = "https://wa.me/" + num + (c.waText ? "?text=" + encodeURIComponent(c.waText) : "");
-  document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = link; });
-  document.querySelectorAll("[data-studio-name]").forEach(function(el){ if (c.name) el.textContent = c.name; });
-  document.querySelectorAll("[data-studio-ar]").forEach(function(el){ if (c.nameAr) el.textContent = c.nameAr; });
-  document.querySelectorAll("[data-studio-tagline]").forEach(function(el){ if (c.tagline) el.textContent = c.tagline; });
-  var numEl = document.querySelector("[data-wa-num]");
-  if (numEl) numEl.textContent = num ? "+" + num : "";
-  if (c.name) document.title = c.name + (c.tagline ? " — " + c.tagline : "");
-  var yr = document.getElementById("yr");
-  if (yr) yr.textContent = new Date().getFullYear();
-
-  // تسجيل السيرفس ووركر (أوفلاين + تثبيت)
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){});
-    });
-  }
-
-  // زرار التثبيت
-  var box = document.getElementById("installBox"), btn = document.getElementById("installBtn"), x = document.getElementById("installX");
-  var deferred = null;
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault(); deferred = e;
-    if (box) box.classList.add("show");
-  });
-  if (btn) btn.addEventListener("click", function(){
-    if (!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function(){ deferred = null; if (box) box.classList.remove("show"); });
-  });
-  if (x) x.addEventListener("click", function(){ if (box) box.classList.remove("show"); });
-  window.addEventListener("appinstalled", function(){ if (box) box.classList.remove("show"); });
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

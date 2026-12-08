@@ -1,8 +1,15 @@
 /* سيرفس ووركر: أوفلاين + سرعة */
-var CACHE = "souqly-v2";
+var CACHE = "souqly-v3";
 var ASSETS = [
   "./",
   "./index.html",
+  "./style.css",
+  "./config.js",
+  "./app.js",
+  "./consulting.html",
+  "./ads-analysis.html",
+  "./product-images.html",
+  "./voiceover.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/favicon.svg",
